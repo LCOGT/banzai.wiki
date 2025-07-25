@@ -23,7 +23,7 @@ It's useful to have the rabbitmq management interface to inspect queues:
 
 A standard redis needs to be running, you could probably share this with any other app:
 
-`docker run --name redis -d -p6379:6379 redis/redis`
+`docker run --name redis -d -p6379:6379 redis`
 
 ## Python Version and Dependencies.
 
@@ -118,7 +118,7 @@ worker:
 worker_large:
     celery -A banzai worker -l debug -c4 --hostname large-celery-worker -Q $CELERY_LARGE_TASK_QUEUE_NAME
 
-pipeline:
+listener:
      uv run banzai_run_realtime_pipeline --fpack --db-address=sqlite:///test.db --broker-url=amqp://localhost:5672
 ```
 
